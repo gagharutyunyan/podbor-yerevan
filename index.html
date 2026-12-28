@@ -3,13 +3,12 @@
 <title>Подбор недвижимости Ереван</title>
 <meta name="description" content="Участки, дома и квартиры в Ереване и пригородах: фильтры, сортировка, избранное.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" media="(prefers-color-scheme:light)" content="#efb3a2"><meta name="theme-color" media="(prefers-color-scheme:dark)" content="#6b3a35">
+<meta name="color-scheme" content="only light"><meta name="theme-color" content="#efb3a2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239c1139'/%3E%3Cpath d='M7 16 16 8l9 8v9h-6v-6h-6v6H7z' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1517);--ink:light-dark(#241a1c,#f5ecea);--dim:light-dark(#574a4c,#cdbfbd);--line:light-dark(#d9cac7,#4d3e41);--tuff:light-dark(#efb3a2,#6b3a35);--soft:light-dark(#fbf1ee,#261c1f);--acc:light-dark(#9c1139,#ff9db0);--on:light-dark(#fff,#2a0a13);--warn:light-dark(#8a4a00,#ffc078)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:only light;--bg:light-dark(#fff,#1b1517);--ink:light-dark(#241a1c,#f5ecea);--dim:light-dark(#574a4c,#cdbfbd);--line:light-dark(#d9cac7,#4d3e41);--tuff:light-dark(#efb3a2,#6b3a35);--soft:light-dark(#fbf1ee,#261c1f);--acc:light-dark(#9c1139,#ff9db0);--on:light-dark(#fff,#2a0a13);--warn:light-dark(#8a4a00,#ffc078)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
@@ -18,6 +17,8 @@ header{background:var(--tuff)}
 header .in{padding-top:clamp(22px,3vw,40px)}
 h1{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.08;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
 header p{margin:10px 0 0;max-width:68ch}
+#rate{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-top:14px;padding:8px 14px;border-radius:10px;background:var(--bg);max-width:100%}#rate b{font-size:20px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}#rate span{color:var(--dim);font-size:16px}
+.fs small:empty{display:none}.fs fieldset>small{margin-top:4px}td small.us{color:var(--ink);font-size:16px}
 nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:22px}
 nav button{border:0;background:none;color:inherit;font:inherit;font-size:16px;font-weight:600;line-height:1.2;font-family:inherit;padding:12px 16px;min-height:48px;border-radius:10px 10px 0 0;cursor:pointer}
 nav button span{font-weight:400;margin-left:4px}
@@ -56,18 +57,18 @@ a{color:var(--acc);font-weight:600;text-underline-offset:3px}
 .pg button{min-width:44px;min-height:44px;font:inherit;font-variant-numeric:tabular-nums;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;padding:4px 10px;cursor:pointer}
 .pg button:disabled{opacity:.4;cursor:default}.pg button[aria-current]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
 .pg .pp{display:flex;gap:8px;align-items:center}.pg .pp label{white-space:nowrap}.pg select{width:auto}.pg input{width:84px}
-#ph{display:inline-block;padding:10px 0;min-height:44px}#ext{margin-top:40px}#ext h2{font-size:22px;margin:0 0 6px}#ext p{margin:0 0 14px;max-width:70ch}#el{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 24px}#el h3{font-size:16px;margin:0 0 4px}#el a{display:block;padding:10px 0;min-height:44px}
+#ph{display:inline-block;padding:10px 0;min-height:44px}#ext{margin-top:40px}#ext h2{font-size:22px;margin:0 0 6px}#ext p{margin:0 0 14px;max-width:70ch}#el{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px 24px}#el h3{font-size:16px;margin:0 0 4px}#el a{display:block;padding:10px 0;min-height:44px}
 .none{padding:28px 0;font-size:18px}.none p{margin:0 0 16px}
 footer{background:var(--soft)}footer .in{padding-block:28px 40px}footer h2{font-size:20px;margin:0 0 8px}footer ul{margin:0;padding-left:20px;max-width:78ch}footer li{margin:6px 0}
 #mb,#go,#box>summary i{display:none}#box>summary b{font-weight:600}
 .cd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;font-size:17px;line-height:1.4}
 .cd>li{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.cd .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;padding-right:44px;font-variant-numeric:tabular-nums}.cd .pr strong{font-size:27px;line-height:1.15}
+.cd .pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;font-variant-numeric:tabular-nums}.cd .pr strong{font-size:26px;line-height:1.2;white-space:nowrap}.cd .pr b{font-size:21px;font-weight:600;white-space:nowrap}
 .cd .wh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}.cd .wh b{font-size:19px;font-weight:600}
 .cd p{margin:0}.cd .no{color:var(--dim)}.cd small{font-size:16px}
-.cd .st{position:absolute;right:6px;top:7px;margin:0;width:48px;height:48px;font-size:32px}
+.cd .st{position:absolute;right:16px;bottom:16px;margin:0;box-sizing:border-box;width:52px;height:50px;font-size:30px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .cd .ks{display:grid;grid-template-columns:auto auto;justify-content:start;gap:2px 28px;margin:0;padding:0;list-style:none;color:var(--dim)}.cd .ks .y{color:var(--ink);font-weight:500}.cd .ks li::before{content:"–";display:inline-block;width:1.35em}.cd .ks .y::before{content:"✓";color:var(--acc);font-weight:700}
-.cd .op{margin-top:auto;display:grid;place-items:center;min-height:48px;border:1px solid var(--acc);border-radius:10px;text-decoration:none;font-size:17px}
+.cd .op{margin:auto 62px 0 0;box-sizing:border-box;display:grid;place-items:center;height:50px;border:1px solid var(--acc);border-radius:10px;text-decoration:none;font-size:17px}
 @media(min-width:1260px){main{grid-template-columns:270px minmax(0,1fr)}.fs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:920px){
 header .in{padding-top:18px}h1{font-size:25px;line-height:1.12}header p{font-size:16px;line-height:1.45;margin-top:8px}
@@ -97,13 +98,14 @@ nav{flex-wrap:nowrap;justify-content:space-between;gap:0}nav button{padding:8px 
 </style></head><body>
 <header><div class="in"><h1>Участки, дома и квартиры по вашим условиям</h1>
 <p>Объявления list.am, собранные 28 декабря 2026. Цены и наличие проверяйте в самом объявлении.</p>
+<p id="rate"><b id="rv">1 доллар = 81,90 ₽</b> <span id="rs">Курс Центробанка от 26 декабря 2026</span></p>
 <nav id="nav" aria-label="Тип недвижимости"></nav></div></header>
 <main class="in">
 <div id="mb"><button class="btn" id="mf" type="button">Фильтры <span id="mc"></span></button></div>
 <details class="f" id="box"><summary><b>Фильтры</b> <span id="fc"></span><i aria-hidden="true">×</i></summary><div class="fs">
 <div><label class="lb" for="q">Улица или место</label><input id="q" type="search" placeholder="Например, Ачаряна"></div>
-<fieldset><legend>Цена, $</legend><div class="two"><input id="p1" inputmode="numeric" placeholder="от" aria-label="Цена от"><input id="p2" inputmode="numeric" placeholder="до" aria-label="Цена до"></div></fieldset>
-<fieldset><legend id="lm">Цена за м², $</legend><div class="two"><input id="m1" inputmode="numeric" placeholder="от" aria-label="Цена за метр от"><input id="m2" inputmode="numeric" placeholder="до" aria-label="Цена за метр до"></div></fieldset>
+<fieldset><legend>Цена, ₽</legend><div class="two"><input id="p1" inputmode="numeric" placeholder="от" aria-label="Цена от"><input id="p2" inputmode="numeric" placeholder="до" aria-label="Цена до"></div><small id="hp"></small></fieldset>
+<fieldset><legend id="lm">Цена за м², ₽</legend><div class="two"><input id="m1" inputmode="numeric" placeholder="от" aria-label="Цена за метр от"><input id="m2" inputmode="numeric" placeholder="до" aria-label="Цена за метр до"></div><small id="hm"></small></fieldset>
 <fieldset><legend id="la">Площадь, м²</legend><div class="two"><input id="a1" inputmode="numeric" placeholder="от" aria-label="Площадь от"><input id="a2" inputmode="numeric" placeholder="до" aria-label="Площадь до"></div></fieldset>
 <fieldset id="hw"><legend>Дом, м²</legend><div class="two"><input id="h1" inputmode="numeric" placeholder="от" aria-label="Площадь дома от"><input id="h2" inputmode="numeric" placeholder="до" aria-label="Площадь дома до"></div></fieldset>
 <div id="tw"><label class="lb" for="z">Где искать</label><select id="z"><option value="">Ереван и пригороды</option><option value="y">Только Ереван</option><option value="o">Только пригороды</option></select></div>
@@ -127,41 +129,47 @@ nav{flex-wrap:nowrap;justify-content:space-between;gap:0}nav button{padding:8px 
 <div id="ext"><h2>Те же подборки с фото</h2><p id="ed"></p><div id="el"></div></div></section>
 </main>
 <footer><div class="in"><h2>Что важно знать</h2><ul>
-<li>Из пригородов до 10 минут собраны участки 5–15 соток до $25 000 и 15–20 соток до $50 000, а до 5 минут ещё и под жилую застройку до $50 000. От 10 до 15 минут: 5–10 соток до $15 000 и 10–20 соток до $25 000.</li>
+<li>Из пригородов до 10 минут собраны участки 5–15 соток до <span data-usd="25000">$25 000</span> и 15–20 соток до <span data-usd="50000">$50 000</span>, а до 5 минут ещё и под жилую застройку до <span data-usd="50000">$50 000</span>. От 10 до 15 минут: 5–10 соток до <span data-usd="15000">$15 000</span> и 10–20 соток до <span data-usd="25000">$25 000</span>.</li>
 <li>При сортировке по цене и по цене за м² объявления с сомнительной ценой стоят в конце списка. Обычно в них вместо полной цены указана цена за м².</li>
 <li>Коммуникации участков взяты из полей, которые заполняет продавец. «Не указаны» не значит, что их нет. Уточняйте, подключены ли они к участку или только проходят рядом.</li>
 <li>Цена за долю проверена по описаниям только во вторичке. В новостройках, домах и участках уточняйте у продавца, продаётся ли объект целиком.</li>
 <li>Повторы найдены по району, площади и цене, поэтому возможны ошибки.</li>
 <li>Время считается без пробок, от центра села до границы Еревана.</li>
-<li>Драмы переведены по курсу 357,13 за доллар.</li>
+<li>Рубли считаются из цены в долларах и округляются. Курс берётся с сайта <a href="https://www.cbr-xml-daily.ru/" target="_blank" rel="noopener">«Курсы ЦБ РФ»</a>, а если он недоступен, у <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Exchange Rate API</a>.</li>
+<li>Если цена в объявлении указана в драмах, она переведена в доллары по курсу 357,13 драма за доллар на 28 декабря 2026.</li>
 <li>Избранное и фильтры хранятся только в этом браузере.</li>
 <li>Перед покупкой сельхозземли узнайте в местной администрации, можно ли изменить её назначение.</li></ul></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nf=(n,d=0)=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:d});
 const plural=(n,a,b,c)=>{const x=n%100,y=n%10;return x>10&&x<20?c:y===1?a:y>1&&y<5?b:c};
+const KEY='podbor-v1',load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+// курс: Центробанк, затем Exchange Rate API, затем последний сохранённый, затем запасной
+const fine=v=>typeof v==='number'&&v>20&&v<500,BASE={v:81.904,d:'2026-12-26',s:'Курс Центробанка'},
+SRC=[['https://www.cbr-xml-daily.ru/daily_json.js','Курс Центробанка',d=>[d.Valute.USD.Value/d.Valute.USD.Nominal,d.Date.slice(0,10)]],['https://open.er-api.com/v6/latest/USD','Рыночный курс',d=>[d.rates.RUB,new Date(d.time_last_update_unix*1000).toISOString().slice(0,10)]]];
+let rate=BASE,live=null,asked=0;{const o=load(KEY+'-rate',null);if(o&&fine(o.v)&&/^\d{4}-\d\d-\d\d$/.test(o.d)&&o.d>=BASE.d)rate={v:o.v,d:o.d,s:SRC.some(x=>x[1]===o.s)?o.s:BASE.s}}
+const rub=v=>{const x=v*rate.v;return x>=1e5?Math.round(x/1e3)*1e3:x>=1e3?Math.round(x/10)*10:Math.round(x)},ru=v=>nf(rub(v))+'\u00a0₽',us=v=>'$'+nf(v,v<100?1:0),both=v=>`${ru(v)} (${us(v)})`,fill=t=>t.replace(/\{(\d+)\}/g,(m,n)=>both(+n));
 const LA='https://www.list.am/ru/category/',LZ=[[500,700,49000],[701,1000,70000],[1001,1500,105000],[1501,2000,140000]],HZ=[[1,600,42000],[601,1000,70000],[1001,2000,140000],[2001,0,0]],
-G={land:{t:'Ссылки открывают list.am сразу с нужными сёлами, площадью и ценой, там у объявлений видны фото. В пригородах там есть и участки, которых нет в этом списке. Предел цены за м² ($100 в Ереване, $70 в пригородах) точен для самого большого участка в каждой группе, у меньших она может быть выше.',c:55,p:'_a14_',b:LZ,g:[['Ереван','1',[[500,700,70000],[701,1000,100000],[1001,1500,150000],[1501,2000,200000]]],['До 10 минут от Еревана','85,106,105,81,70,82,99,137,288,119,318,95,80,818,110,294,117,84,101,91,100,140,161,806,309,306,819,291,282,296,111,22,803,317,272,289,89,122,162,273,302,127,305,123,208,102,131,862'],['От 10 до 15 минут','311,852,93,17,200,153,816,113,301,293,75,41,313,292,270,76,310,103,67,325,787,815,219,107,304,132,814,285,241,130,286,109,334']]},
-house:{t:'Ссылки открывают list.am сразу с нужными сёлами, площадью участка и ценой, там у объявлений видны фото. Предел $70 за м² точен для самого большого участка в каждой группе. У участков больше 2 000 м² предела цены нет, проверяйте цену за м² здесь.',c:1386,p:'_a35_',b:HZ,g:[['Ереван','1'],['Примерно до 15 минут от Еревана','85,106,155,105,81,70,82,99,137,288,119,318,95,80,818,110,294,117,84,101,91,100,140,161,806,309,306,819,291,282,296,111,22,803,317,272,289,89,122,41,162,273,302,127,305,123,208,102,334,131,311,852,93,17,200,153,816,113,301,293,75,862,313,292,270,76,310,103,67,325,815,107,304,132,814,285,241,130,286,109,219,787']]},
+G={land:{t:'Ссылки открывают list.am сразу с нужными сёлами, площадью и ценой, там у объявлений видны фото. В пригородах там есть и участки, которых нет в этом списке. Предел цены за м² ({100} в Ереване, {70} в пригородах) точен для самого большого участка в каждой группе, у меньших она может быть выше.',c:55,p:'_a14_',b:LZ,g:[['Ереван','1',[[500,700,70000],[701,1000,100000],[1001,1500,150000],[1501,2000,200000]]],['До 10 минут от Еревана','85,106,105,81,70,82,99,137,288,119,318,95,80,818,110,294,117,84,101,91,100,140,161,806,309,306,819,291,282,296,111,22,803,317,272,289,89,122,162,273,302,127,305,123,208,102,131,862'],['От 10 до 15 минут','311,852,93,17,200,153,816,113,301,293,75,41,313,292,270,76,310,103,67,325,787,815,219,107,304,132,814,285,241,130,286,109,334']]},
+house:{t:'Ссылки открывают list.am сразу с нужными сёлами, площадью участка и ценой, там у объявлений видны фото. Предел {70} за м² точен для самого большого участка в каждой группе. У участков больше 2 000 м² предела цены нет, проверяйте цену за м² здесь.',c:1386,p:'_a35_',b:HZ,g:[['Ереван','1'],['Примерно до 15 минут от Еревана','85,106,155,105,81,70,82,99,137,288,119,318,95,80,818,110,294,117,84,101,91,100,140,161,806,309,306,819,291,282,296,111,22,803,317,272,289,89,122,41,162,273,302,127,305,123,208,102,334,131,311,852,93,17,200,153,816,113,301,293,75,862,313,292,270,76,310,103,67,325,815,107,304,132,814,285,241,130,286,109,219,787']]},
 new:{t:'Ссылка открывает list.am с теми же условиями, там у объявлений видны фото.',u:'60?n=1&amp;crc=1&amp;sq_price2=1500&amp;_a39=2'},old:{t:'Ссылка открывает list.am с теми же условиями, там у объявлений видны фото.',u:'60?n=1&amp;crc=1&amp;sq_price2=1000&amp;_a39=1'}},
 al=(u,t)=>`<a target="_blank" rel="noopener" href="${LA+u}">${t}</a>`;
-function ext(){const g=G[cat];$('ed').textContent=g.t;const h=$('ph');h.href=g.u?LA+g.u.replace(/&amp;/g,'&'):'#ext';h.target=g.u?'_blank':'';h.rel='noopener';$('el').innerHTML=g.u?al(g.u,C[cat].n+' с фото на list.am'):g.g.map(([n,i,z])=>`<div><h3>${n}</h3>${(z||g.b).map(([a,b,p])=>al(`${g.c}?n=${i}&amp;crc=1${p?'&amp;price2='+p:''}&amp;${g.p}1=${a}${b?`&amp;${g.p}2=${b}`:''}${cat==='land'&&gs().length?'&amp;_a81='+gs().map(i=>i+1).join(','):''}`,(b?(a>1?nf(a)+'–'+nf(b):'до '+nf(b)):'от '+nf(a))+' м²'+(p?', до $'+nf(p):''))).join('')}</div>`).join('')}
+function ext(){const g=G[cat];$('ed').textContent=fill(g.t);const h=$('ph');h.href=g.u?LA+g.u.replace(/&amp;/g,'&'):'#ext';h.target=g.u?'_blank':'';h.rel='noopener';$('el').innerHTML=g.u?al(g.u,C[cat].n+' с фото на list.am'):g.g.map(([n,i,z])=>`<div><h3>${n}</h3>${(z||g.b).map(([a,b,p])=>al(`${g.c}?n=${i}&amp;crc=1${p?'&amp;price2='+p:''}&amp;${g.p}1=${a}${b?`&amp;${g.p}2=${b}`:''}${cat==='land'&&gs().length?'&amp;_a81='+gs().map(i=>i+1).join(','):''}`,(b?(a>1?nf(a)+'–'+nf(b):'до '+nf(b)):'от '+nf(a))+' м²'+(p?', до '+both(p):''))).join('')}</div>`).join('')}
 $('ph').onclick=e=>{if(G[cat].u)return;e.preventDefault();$('ext').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-const C={land:{n:'Участки',lim:100,cond:'5–20 соток: Ереван до $100 за м², пригороды до 15 минут от его границы до $70 за м².',more:'Из пригородов здесь самые дешёвые, остальные открываются по ссылкам с фото под списком.',a:'Площадь, м²',u:'Назначение'},
-house:{n:'Дома',lim:70,cond:'До $70 за м² участка: Ереван и сёла примерно до 15 минут от его границы.',a:'Участок, м²',u:'Тип'},
-new:{n:'Новостройки',lim:1500,cond:'Ереван, до $1 500 за м².',a:'Площадь, м²'},
-old:{n:'Вторичка',lim:1000,cond:'Ереван, до $1 000 за м². Описания проверены, квартира с ценой за долю убрана.',a:'Площадь, м²'}};
-const F=['q','p1','p2','m1','m2','a1','a2','h1','h2','z','t1','t2','r'],B=['fav','noag','kad','hdup','hbad'],KEY='podbor-v1';
-const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let D=[],cat='land',pg=1,S=load(KEY+'-s2',{}),fav=new Set(load(KEY+'-fav',[]));
+const C={land:{n:'Участки',lim:100,cond:'5–20 соток: Ереван до {100} за м², пригороды до 15 минут от его границы до {70} за м².',more:'Из пригородов здесь самые дешёвые, остальные открываются по ссылкам с фото под списком.',a:'Площадь, м²',u:'Назначение'},
+house:{n:'Дома',lim:70,cond:'До {70} за м² участка: Ереван и сёла примерно до 15 минут от его границы.',a:'Участок, м²',u:'Тип'},
+new:{n:'Новостройки',lim:1500,cond:'Ереван, до {1500} за м².',a:'Площадь, м²'},
+old:{n:'Вторичка',lim:1000,cond:'Ереван, до {1000} за м². Описания проверены, квартира с ценой за долю убрана.',a:'Площадь, м²'}};
+const F=['q','p1','p2','m1','m2','a1','a2','h1','h2','z','t1','t2','r'],B=['fav','noag','kad','hdup','hbad'];
+let D=[],cat='land',pg=1,S=load(KEY+'-s3',{}),fav=new Set(load(KEY+'-fav',[]));
 const base=()=>cat==='land'?{a1:'500',a2:'2000'}:{},st=()=>S[cat]??={v:base(),l:[],u:[],s:'m',d:1};
-const cols=()=>{const apt=cat==='new'||cat==='old';return [['m',cat==='house'?'$ за м² участка':'$ за м²','n'],['p','Цена, $','n'],['a',C[cat].a,'n'],...(cat==='house'?[['h','Дом, м²','n']]:[]),...(apt||cat==='house'?[['r','Комнат','n']]:[]),...(apt?[['f','Этаж','']]:[['u',C[cat].u,'']]),...(cat==='land'?[['g','Коммуникации','']]:[]),['l','Место',''],...(apt?[]:[['t','До границы Еревана','n']])]};
+const cols=()=>{const apt=cat==='new'||cat==='old';return [['m',cat==='house'?'Цена за м² участка':'Цена за м²','n'],['p','Цена','n'],['a',C[cat].a,'n'],...(cat==='house'?[['h','Дом, м²','n']]:[]),...(apt||cat==='house'?[['r','Комнат','n']]:[]),...(apt?[['f','Этаж','']]:[['u',C[cat].u,'']]),...(cat==='land'?[['g','Коммуникации','']]:[]),['l','Место',''],...(apt?[]:[['t','До границы Еревана','n']])]};
 const GN=['Электричество','Вода','Газ','Канализация'],gs=()=>st().g??=[],has=(x,i)=>(x.g||0)>>i&1,cnt=x=>has(x,0)+has(x,1)+has(x,2)+has(x,3),val=(x,k)=>k==='g'?cnt(x):/^g\d$/.test(k)?has(x,+k[1]):x[k],gl=x=>GN.filter((n,i)=>has(x,i)).join(', ');
 const near=()=>cat==='land'||cat==='house';
 const num=s=>{const v=parseFloat(String(s??'').replace(/[\s\u00a0]/g,'').replace(',','.'));return isNaN(v)?null:v};
 const pass=(x,skip)=>{const s=st(),v=s.v,r=(k,n)=>{const a=num(v[k+'1']),b=num(v[k+'2']);return (a===null||n>=a)&&(b===null||n<=b)};
  if(v.hbad&&x.b||v.hdup&&x.x||v.fav&&!fav.has(x.i)||v.noag&&x.w==='Агентство'||v.kad&&!x.k)return false;
- if(!r('p',x.p)||!r('m',x.m)||!r('a',x.a))return false;
+ if(!r('p',rub(x.p))||!r('m',rub(x.m))||!r('a',x.a))return false;
  if((v.h1||v.h2)&&(x.h==null||!r('h',x.h)))return false;
  if(v.z==='y'&&!x.y||v.z==='o'&&x.y||!r('t',x.t))return false;
  if(v.r&&(+v.r===5?!(x.r>=5):x.r!==+v.r))return false;
@@ -175,18 +183,18 @@ const checks=(id,key)=>{const all=[...new Set(mine().map(x=>x[key]).filter(Boole
 const utils=()=>{const R=mine().filter(x=>pass(x));$('g').innerHTML=GN.map((n,i)=>`<label class="c"><input type="checkbox" id="g-${i}" value="${i}"${gs().includes(i)?' checked':''}>${n}<i>${R.filter(x=>has(x,i)).length}</i></label>`).join('')};
 const setup=()=>{const s=st(),out=cat==='land'||cat==='house';
  $('nav').innerHTML=Object.entries(C).map(([k,c])=>`<button type="button" id="tab-${k}" data-c="${k}" aria-pressed="${k===cat}">${c.n}<span>${nf(D.filter(x=>x.c===k&&(k!=='land'||x.a>=500&&x.a<=2000)).length)}</span></button>`).join('');
- $('tw').hidden=$('tm').hidden=$('uw').hidden=!out;$('gw').hidden=cat!=='land';ext();$('rw').hidden=cat==='land';$('hw').hidden=cat!=='house';$('lu').textContent=C[cat].u||'';$('la').textContent=C[cat].a;$('lm').textContent=cat==='house'?'Цена за м² участка, $':'Цена за м², $';
- F.forEach(k=>$(k).value=s.v[k]??'');B.forEach(k=>$(k).checked=!!s.v[k]);$('cond').textContent=C[cat].cond;$('more').textContent=C[cat].more||'';
+ $('tw').hidden=$('tm').hidden=$('uw').hidden=!out;$('gw').hidden=cat!=='land';ext();$('rw').hidden=cat==='land';$('hw').hidden=cat!=='house';$('lu').textContent=C[cat].u||'';$('la').textContent=C[cat].a;$('lm').textContent=cat==='house'?'Цена за м² участка, ₽':'Цена за м², ₽';
+ F.forEach(k=>$(k).value=s.v[k]??'');B.forEach(k=>$(k).checked=!!s.v[k]);$('cond').textContent=fill(C[cat].cond);$('more').textContent=C[cat].more||'';
  const N={m:['Дешевле за м²','Дороже за м²'],p:['Ниже цена','Выше цена'],a:cat==='house'?['Меньше участок','Больше участок']:['Меньше площадь','Больше площадь'],h:['Меньше дом','Больше дом'],r:['Меньше комнат','Больше комнат'],f:['По этажу','По этажу, с конца'],u:cat==='house'?['По типу','По типу, с конца']:['По назначению','По назначению, с конца'],l:near()?['Ближе к Еревану','Дальше от Еревана']:['По району','По району, с конца'],t:['Меньше минут езды','Больше минут езды'],g:['Коммуникаций меньше','Коммуникаций больше']},op=(v,t)=>`<option value="${v}">${t}</option>`;
  $('sort').innerHTML=cols().map(([k])=>k==='g'?op('g:-1',N.g[1])+op('g:1',N.g[0])+['со светом','с водой','с газом','с канализацией'].map((t,i)=>op(`g${i}:-1`,'Сначала '+t)).join(''):op(k+':1',N[k][0])+op(k+':-1',N[k][1])).join('');draw()};
-const phone=matchMedia('(max-width:920px)'),url=x=>`https://www.list.am/ru/item/${+x.i}`,info=x=>[x.w,x.k&&'проверено по кадастру',x.q>1&&'похожих объявлений: '+x.q,x.x&&'вероятный повтор'].filter(Boolean).map(esc).join(', '),
+const phone=matchMedia('(max-width:920px)'),url=x=>`https://www.list.am/ru/item/${+x.i}`,info=x=>[x.w,x.k&&'проверено по кадастру',x.q>1&&'похожих объявлений: '+x.q,x.x&&'вероятный повтор',x.o&&'цена в объявлении '+x.o].filter(Boolean).map(esc).join(', '),
 star=x=>`<button type="button" class="st" data-f="${+x.i}" aria-pressed="${fav.has(x.i)}" aria-label="В избранное">${fav.has(x.i)?'★':'☆'}</button>`;
 const low=t=>t?t[0].toLowerCase()+t.slice(1):t,up=t=>t?t[0].toUpperCase()+t.slice(1):t;
-const card=x=>{const h=cat==='house',sq=v=>nf(v,1)+'\u00a0м²',f=[h?esc(x.u)+(x.h!=null?' '+sq(x.h):''):sq(x.a),h&&'участок '+sq(x.a),x.r!=null&&nf(x.r)+'\u00a0'+plural(x.r,'комната','комнаты','комнат'),x.f&&'этаж\u00a0'+esc(x.f),!h&&low(esc(x.u))].filter(Boolean).join(', '),i=[x.s&&esc(x.s),info(x),x.o&&'цена в объявлении '+esc(x.o)].filter(Boolean).map(up).join('. ');
- return `<li><div class="pr"><strong>$${nf(x.p)}</strong><span>$${nf(x.m,x.m<100?1:0)} за м²${h?' участка':''}</span></div><div class="wh"><b>${esc(x.l)}</b>${near()?`<span>${x.y?'в Ереване':x.t+'\u00a0'+plural(x.t,'минута','минуты','минут')+' до\u00a0Еревана'}</span>`:''}</div><p>${f}</p>${cat!=='land'?'':x.g?`<ul class="ks">${GN.map((n,i)=>`<li${has(x,i)?' class="y"':''}>${n}</li>`).join('')}</ul>`:'<p class="no">Коммуникации не указаны</p>'}${i?`<small>${i}</small>`:''}${x.n?`<small class="w">${esc(x.n)}</small>`:''}<a class="op" href="${url(x)}" target="_blank" rel="noopener" aria-label="Открыть объявление: ${esc(x.l)}, $${nf(x.p)}">Открыть объявление</a>${star(x)}</li>`};
+const card=x=>{const h=cat==='house',sq=v=>nf(v,1)+'\u00a0м²',f=[h?esc(x.u)+(x.h!=null?' '+sq(x.h):''):sq(x.a),h&&'участок '+sq(x.a),x.r!=null&&nf(x.r)+'\u00a0'+plural(x.r,'комната','комнаты','комнат'),x.f&&'этаж\u00a0'+esc(x.f),!h&&low(esc(x.u))].filter(Boolean).join(', '),i=[x.s&&esc(x.s),info(x)].filter(Boolean).map(up).join('. ');
+ return `<li><div class="pr"><strong>${ru(x.p)}</strong><b>$${nf(x.p)}</b></div><p>${both(x.m)} за\u00a0м²${h?' участка':''}</p><div class="wh"><b>${esc(x.l)}</b>${near()?`<span>${x.y?'в Ереване':x.t+'\u00a0'+plural(x.t,'минута','минуты','минут')+' до\u00a0Еревана'}</span>`:''}</div><p>${f}</p>${cat!=='land'?'':x.g?`<ul class="ks">${GN.map((n,i)=>`<li${has(x,i)?' class="y"':''}>${n}</li>`).join('')}</ul>`:'<p class="no">Коммуникации не указаны</p>'}${i?`<small>${i}</small>`:''}${x.n?`<small class="w">${esc(x.n)}</small>`:''}<a class="op" href="${url(x)}" target="_blank" rel="noopener" aria-label="Открыть объявление: ${esc(x.l)}, ${ru(x.p)}">Открыть объявление</a>${star(x)}</li>`};
 const cell=(x,k,n)=>{const w=` data-l="${esc(n)}"`;
- if(k==='m')return `<td class="n m"${w}><strong>${nf(x.m,x.m<100?1:0)}</strong><u><i style="width:${Math.min(100,x.m/C[cat].lim*100)}%"></i></u></td>`;
- if(k==='p')return `<td class="n p"${w}><strong>${nf(x.p)}</strong>${x.o?`<small>${esc(x.o)}</small>`:''}</td>`;
+ if(k==='m')return `<td class="n m"${w}><strong>${ru(x.m)}</strong><small class="us">${us(x.m)}</small><u><i style="width:${Math.min(100,x.m/C[cat].lim*100)}%"></i></u></td>`;
+ if(k==='p')return `<td class="n p"${w}><strong>${ru(x.p)}</strong><small class="us">$${nf(x.p)}</small></td>`;
  if(k==='l')return `<td class="g"><a href="${url(x)}" target="_blank" rel="noopener">${esc(x.l)}</a>${x.s?`<small>${esc(x.s)}</small>`:''}<small>${info(x)}</small>${x.n?`<small class="w">${esc(x.n)}</small>`:''}</td>`;
  if(k==='g')return `<td class="ut"${w}>${cnt(x)===4?'<b>Все четыре</b>':x.g?gl(x).toLowerCase():'<span>не указаны</span>'}</td>`;
  if(k==='t')return `<td class="n"${w}>${x.y?'в\u00a0городе':x.t+'\u00a0мин'}</td>`;
@@ -195,7 +203,8 @@ const PP=[10,50,100,500,1000];let pp=load(KEY+'-pp',null);if(!(pp&&pp.n>=0))pp={
 const pager=(id,all,n)=>{const last=Math.max(1,Math.ceil(all/n)),P=$(id);P.hidden=all<=PP[0]&&last===1;let prev=0;
  const no=[...new Set([1,pg-1,pg,pg+1,last])].filter(i=>i>=1&&i<=last).map(i=>{const g=i-prev===2?`<button type="button" class="nb" data-p="${i-1}">${i-1}</button>`:i-prev>2?'<span aria-hidden="true">…</span>':'';prev=i;return g+`<button type="button" data-p="${i}"${i===pg?` aria-current="page" aria-label="Страница ${i}, текущая"`:i!==1&&i!==last?' class="nb"':''}>${nf(i)}</button>`}).join('');
  P.innerHTML=`<span class="rg">${nf((pg-1)*n+1)}–${nf(Math.min(all,pg*n))} из ${nf(all)}</span>${last>1&&id==='pb'&&phone.matches?`<div class="pn" role="navigation" aria-label="Страницы"><button type="button" data-p="${pg-1}"${pg===1?' disabled':''}>← Назад</button><select id="pb-g" data-go aria-label="Страница">${Array.from({length:last},(_,i)=>`<option value="${i+1}"${i+1===pg?' selected':''}>${i+1} из ${last}</option>`).join('')}</select><button type="button" data-p="${pg+1}"${pg===last?' disabled':''}>Вперёд →</button></div>`:last>1?`<div class="ps" role="navigation" aria-label="Страницы"><button type="button" data-p="${pg-1}" aria-label="Предыдущая страница"${pg===1?' disabled':''}>←</button>${no}<button type="button" data-p="${pg+1}" aria-label="Следующая страница"${pg===last?' disabled':''}>→</button></div>`:''}<div class="pp"><label for="${id}-n">На странице</label><select id="${id}-n" data-pp>${PP.map(v=>`<option value="${v}"${!pp.c&&pp.n===v?' selected':''}>${v}</option>`).join('')}<option value="0"${!pp.c&&!pp.n?' selected':''}>Все</option><option value="c"${pp.c?' selected':''}>Своё число</option></select>${pp.c?`<input id="${id}-c" data-pn inputmode="numeric" maxlength="5" value="${pp.n||all}" aria-label="Своё число объявлений на странице">`:''}</div>`};
-const draw=()=>{const s=st(),k=s.s,cs=cols();checks('l','l');if(!$('uw').hidden)checks('u','u');if(cat==='land')utils();
+const hint=k=>{const f=(i,t)=>{const n=num(st().v[k+i]);return n===null?'':t+' '+us(n/rate.v)};return [f(1,'от'),f(2,'до')].filter(Boolean).join(' ')};
+const draw=()=>{const s=st(),k=s.s,cs=cols();$('hp').textContent=hint('p');$('hm').textContent=hint('m');checks('l','l');if(!$('uw').hidden)checks('u','u');if(cat==='land')utils();
  const rows=mine().filter(x=>pass(x)).sort((a,b)=>{const bad=(a.b||0)-(b.b||0),name=()=>a.l.localeCompare(b.l,'ru');if(bad&&(k==='m'||k==='p'))return bad;
   if(k==='l'&&near())return (a.t-b.t)*s.d||name()||bad||a.m-b.m;
   const p=val(a,k),q=val(b,k);if(p==null||q==null)return (p==null)-(q==null)||bad||a.m-b.m;const c=typeof p==='number'?p-q:String(p).localeCompare(q,'ru',{numeric:true});return c*s.d||(k[0]==='g'?cnt(b)-cnt(a):0)||bad||a.m-b.m});
@@ -205,11 +214,11 @@ const draw=()=>{const s=st(),k=s.s,cs=cols();checks('l','l');if(!$('uw').hidden)
  const act=F.filter(f=>s.v[f]).length+B.filter(b=>s.v[b]).length+(s.l.length>0)+(s.u.length>0)+(cat==='land'&&gs().length>0);$('fc').textContent=act?`(включено: ${act})`:'';
  const own=act-Object.entries(base()).filter(([k,v])=>s.v[k]===v).length;$('mc').textContent=own?`(${own})`:'';$('show').textContent=rows.length?'Показать '+$('cnt').textContent:'Ничего не найдено';
  $('out').innerHTML=rows.length&&phone.matches?`<ul class="cd">${rows.slice((pg-1)*n,pg*n).map(card).join('')}</ul>`:rows.length?`<table><thead><tr><th><button type="button" tabindex="-1" aria-label="Избранное"></button></th>${cs.map(([c,n,a])=>`<th class="${a}"${c===k?` aria-sort="${s.d>0?'ascending':'descending'}"`:''}><button type="button" data-s="${c}">${n}</button></th>`).join('')}</tr></thead><tbody>${rows.slice((pg-1)*n,pg*n).map(x=>`<tr${x.b?' class="b"':''}><td class="s">${star(x)}</td>${cs.map(([c,n])=>cell(x,c,n)).join('')}</tr>`).join('')}</tbody></table>`:'<div class="none"><p>Ничего не подошло. Смягчите фильтры или сбросьте их.</p><button class="btn" type="button" data-reset>Сбросить фильтры</button></div>';
- pager('pt',rows.length,n);pager('pb',rows.length,n);save(KEY+'-s2',S)};
+ pager('pt',rows.length,n);pager('pb',rows.length,n);save(KEY+'-s3',S)};
 const go=c=>{cat=C[c]?c:'land';pg=1;setup()};
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){history.replaceState(null,'','#'+b.dataset.c);go(b.dataset.c);$('tab-'+cat).focus()}});
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
-F.forEach(k=>$(k).addEventListener('input',()=>{st().v[k]=$(k).value;pg=1;draw()}));B.forEach(k=>$(k).addEventListener('change',()=>{st().v[k]=$(k).checked;pg=1;draw()}));
+F.forEach(k=>$(k).addEventListener('input',()=>{st().v[k]=$(k).value;pg=1;draw()}));['p1','p2','m1','m2'].forEach(k=>$(k).addEventListener('change',()=>{const n=num($(k).value);if(n!==null){$(k).value=nf(n);st().v[k]=$(k).value;save(KEY+'-s3',S)}}));B.forEach(k=>$(k).addEventListener('change',()=>{st().v[k]=$(k).checked;pg=1;draw()}));
 ['l','u'].forEach(k=>$(k).addEventListener('change',e=>{const s=st(),v=e.target.value,id=e.target.id,y=$(k).scrollTop;s[k]=e.target.checked?[...s[k],v]:s[k].filter(z=>z!==v);pg=1;draw();$(k).scrollTop=y;$(id)?.focus({preventScroll:true})}));
 $('g').addEventListener('change',e=>{const i=+e.target.value,s=st();s.g=e.target.checked?[...gs(),i].sort():gs().filter(z=>z!==i);pg=1;ext();draw();$('g-'+i)?.focus({preventScroll:true})});
 $('sort').addEventListener('change',()=>{const [k,d]=$('sort').value.split(':');st().s=k;st().d=+d;pg=1;draw()});
@@ -220,7 +229,7 @@ const top=()=>$('cnt').scrollIntoView({block:'start'}),per=(n,c,id)=>{const a=(p
 ['pt','pb'].forEach(id=>{$(id).addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;pg=+b.dataset.p;draw();top();document.querySelector('#pt [aria-current]')?.focus({preventScroll:true})});
  $(id).addEventListener('change',e=>{const t=e.target;if(t.matches('[data-go]')){pg=+t.value;draw();top()}if(t.matches('[data-pp]'))t.value==='c'?per(pp.n||50,true,id):per(+t.value,false,id);if(t.matches('[data-pn]')){const v=Math.floor(num(t.value)||0);v>0?per(v,true,id):draw()}})});
 $('reset').addEventListener('click',()=>{const s=st();S[cat]={v:base(),l:[],u:[],g:[],s:s.s,d:s.d};pg=1;setup()});
-$('copy').addEventListener('click',async()=>{const t=D.filter(x=>fav.has(x.i)).map(x=>`${C[x.c].n}: ${x.l}${x.s?', '+x.s:''}, $${nf(x.p)}, ${nf(x.a,1)} м²${x.g?', '+gl(x).toLowerCase():''}, https://www.list.am/ru/item/${x.i}`);
+$('copy').addEventListener('click',async()=>{const t=D.filter(x=>fav.has(x.i)).map(x=>`${C[x.c].n}: ${x.l}${x.s?', '+x.s:''}, ${ru(x.p)} ($${nf(x.p)}), ${nf(x.a,1)} м²${x.g?', '+gl(x).toLowerCase():''}, https://www.list.am/ru/item/${x.i}`);
  if(!t.length){$('cm').textContent='Сначала отметьте варианты звёздочкой.';return}
  try{await navigator.clipboard.writeText(t.join('\n'));$('cm').textContent='Скопировано: '+t.length}catch{$('cm').textContent='Браузер не разрешил копирование.'}});
 const place=()=>{(phone.matches?$('mb'):$('bar')).append($('sl'));if(phone.matches)$('box').open=false},shut=()=>{if(history.state?.f)history.back();else $('box').open=false};
@@ -231,6 +240,11 @@ $('box').querySelector('summary').addEventListener('click',e=>{if(phone.matches)
 $('show').addEventListener('click',()=>{shut();setTimeout(top,80)});
 phone.addEventListener('change',()=>{place();if(D.length)draw()});
 $('box').open=innerWidth>=1260;place();
+const day=d=>new Date(d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'}).replace(/\s*г\.$/,'');
+const show=()=>{$('rv').textContent=`1 доллар = ${rate.v.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})} ₽`;$('rs').textContent=(live===false?'Сохранённый курс':rate.s)+' от '+day(rate.d)+(live?', обновляется сам':live===false?', свежий сейчас недоступен':'');
+ document.querySelectorAll('[data-usd]').forEach(e=>e.textContent=both(+e.dataset.usd));if(D.length){ext();$('cond').textContent=fill(C[cat].cond);draw()}};
+const ask=async()=>{asked=Date.now();for(const [u,n,f] of SRC){const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);try{const a=await fetch(u,{signal:c.signal,referrerPolicy:'no-referrer'});if(!a.ok)continue;const [v,d]=f(await a.json());if(!fine(v)||!/^\d{4}-\d\d-\d\d$/.test(d))continue;rate={v,d,s:n};live=true;save(KEY+'-rate',rate);return show()}catch{}finally{clearTimeout(t)}}if(!live){live=false;show()}};
+show();ask();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-asked>108e5)ask()});
 fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;go(location.hash.slice(1))}).catch(()=>{$('cnt').textContent='Не удалось загрузить объявления. Обновите страницу.'});
 }
 </script></body></html>
