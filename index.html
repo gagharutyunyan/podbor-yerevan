@@ -57,7 +57,7 @@ a{color:var(--acc);font-weight:600;text-underline-offset:3px}
 .pg button:disabled{opacity:.4;cursor:default}.pg button[aria-current]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
 .pg .pp{display:flex;gap:8px;align-items:center}.pg .pp label{white-space:nowrap}.pg select{width:auto}.pg input{width:84px}
 #ph{display:inline-block;padding:10px 0;min-height:44px}#ext{margin-top:40px}#ext h2{font-size:22px;margin:0 0 6px}#ext p{margin:0 0 14px;max-width:70ch}#el{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 24px}#el h3{font-size:16px;margin:0 0 4px}#el a{display:block;padding:10px 0;min-height:44px}
-.none{padding:36px 0;font-size:18px}
+.none{padding:28px 0;font-size:18px}.none p{margin:0 0 16px}
 footer{background:var(--soft)}footer .in{padding-block:28px 40px}footer h2{font-size:20px;margin:0 0 8px}footer ul{margin:0;padding-left:20px;max-width:78ch}footer li{margin:6px 0}
 #mb,#go,#box>summary i{display:none}#box>summary b{font-weight:600}
 .cd{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;font-size:17px;line-height:1.4}
@@ -204,7 +204,7 @@ const draw=()=>{const s=st(),k=s.s,cs=cols();checks('l','l');if(!$('uw').hidden)
  $('cnt').textContent=nf(rows.length)+' '+plural(rows.length,'объявление','объявления','объявлений');
  const act=F.filter(f=>s.v[f]).length+B.filter(b=>s.v[b]).length+(s.l.length>0)+(s.u.length>0)+(cat==='land'&&gs().length>0);$('fc').textContent=act?`(включено: ${act})`:'';
  const own=act-Object.entries(base()).filter(([k,v])=>s.v[k]===v).length;$('mc').textContent=own?`(${own})`:'';$('show').textContent=rows.length?'Показать '+$('cnt').textContent:'Ничего не найдено';
- $('out').innerHTML=rows.length&&phone.matches?`<ul class="cd">${rows.slice((pg-1)*n,pg*n).map(card).join('')}</ul>`:rows.length?`<table><thead><tr><th><button type="button" tabindex="-1" aria-label="Избранное"></button></th>${cs.map(([c,n,a])=>`<th class="${a}"${c===k?` aria-sort="${s.d>0?'ascending':'descending'}"`:''}><button type="button" data-s="${c}">${n}</button></th>`).join('')}</tr></thead><tbody>${rows.slice((pg-1)*n,pg*n).map(x=>`<tr${x.b?' class="b"':''}><td class="s">${star(x)}</td>${cs.map(([c,n])=>cell(x,c,n)).join('')}</tr>`).join('')}</tbody></table>`:'<p class="none">Ничего не подошло. Смягчите фильтры или сбросьте их.</p>';
+ $('out').innerHTML=rows.length&&phone.matches?`<ul class="cd">${rows.slice((pg-1)*n,pg*n).map(card).join('')}</ul>`:rows.length?`<table><thead><tr><th><button type="button" tabindex="-1" aria-label="Избранное"></button></th>${cs.map(([c,n,a])=>`<th class="${a}"${c===k?` aria-sort="${s.d>0?'ascending':'descending'}"`:''}><button type="button" data-s="${c}">${n}</button></th>`).join('')}</tr></thead><tbody>${rows.slice((pg-1)*n,pg*n).map(x=>`<tr${x.b?' class="b"':''}><td class="s">${star(x)}</td>${cs.map(([c,n])=>cell(x,c,n)).join('')}</tr>`).join('')}</tbody></table>`:'<div class="none"><p>Ничего не подошло. Смягчите фильтры или сбросьте их.</p><button class="btn" type="button" data-reset>Сбросить фильтры</button></div>';
  pager('pt',rows.length,n);pager('pb',rows.length,n);save(KEY+'-s2',S)};
 const go=c=>{cat=C[c]?c:'land';pg=1;setup()};
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){history.replaceState(null,'','#'+b.dataset.c);go(b.dataset.c);$('tab-'+cat).focus()}});
@@ -213,7 +213,7 @@ F.forEach(k=>$(k).addEventListener('input',()=>{st().v[k]=$(k).value;pg=1;draw()
 ['l','u'].forEach(k=>$(k).addEventListener('change',e=>{const s=st(),v=e.target.value,id=e.target.id,y=$(k).scrollTop;s[k]=e.target.checked?[...s[k],v]:s[k].filter(z=>z!==v);pg=1;draw();$(k).scrollTop=y;$(id)?.focus({preventScroll:true})}));
 $('g').addEventListener('change',e=>{const i=+e.target.value,s=st();s.g=e.target.checked?[...gs(),i].sort():gs().filter(z=>z!==i);pg=1;ext();draw();$('g-'+i)?.focus({preventScroll:true})});
 $('sort').addEventListener('change',()=>{const [k,d]=$('sort').value.split(':');st().s=k;st().d=+d;pg=1;draw()});
-$('out').addEventListener('click',e=>{const h=e.target.closest('[data-s]'),f=e.target.closest('[data-f]');
+$('out').addEventListener('click',e=>{if(e.target.closest('[data-reset]'))return $('reset').click();const h=e.target.closest('[data-s]'),f=e.target.closest('[data-f]');
  if(h){const s=st(),k=h.dataset.s;s.d=s.s===k?-s.d:k==='g'?-1:1;s.s=k;pg=1;draw();document.querySelector(`[data-s="${k}"]`)?.focus()}
  if(f){const i=+f.dataset.f,on=!fav.has(i);on?fav.add(i):fav.delete(i);save(KEY+'-fav',[...fav]);if(st().v.fav)draw();else{f.textContent=on?'★':'☆';f.setAttribute('aria-pressed',on)}}});
 const top=()=>$('cnt').scrollIntoView({block:'start'}),per=(n,c,id)=>{const a=(pg-1)*(pp.n||0);pp={n,c};pg=n?Math.floor(a/n)+1:1;save(KEY+'-pp',pp);draw();if(id==='pb')top();$('pt-'+(c?'c':'n'))?.focus({preventScroll:true})};
